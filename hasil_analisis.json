@@ -1,0 +1,2009 @@
+{
+  "metadata": {
+    "random_state": 42,
+    "alpha": 0.05,
+    "slovin_e": 0.05,
+    "target_genres": [
+      "acoustic",
+      "ambient",
+      "classical",
+      "edm",
+      "hip-hop",
+      "jazz",
+      "metal",
+      "pop"
+    ],
+    "numeric_vars": [
+      "popularity",
+      "duration_ms",
+      "danceability",
+      "energy",
+      "loudness",
+      "speechiness",
+      "acousticness",
+      "instrumentalness",
+      "liveness",
+      "valence",
+      "tempo"
+    ],
+    "output_files": {
+      "cleaned_csv": "data/spotify_cleaned_N.csv",
+      "sample_csv": "data/spotify_sample_n381.csv",
+      "charts": [
+        "charts/01_normalitas_hist_qq.png",
+        "charts/02_eda_bukti_rumusan.png",
+        "charts/03_histogram_boxplot.png",
+        "charts/04_bar_pie_kategorik.png",
+        "charts/05_line_graph_genre.png",
+        "charts/06_scatter_plot.png",
+        "charts/07_heatmap_korelasi.png"
+      ],
+      "handwritten_guide": "panduan_tulis_tangan.md"
+    }
+  },
+  "cleansing": {
+    "raw_audit": {
+      "rows": 114000,
+      "cols": 22,
+      "unique_genres": 114,
+      "dtypes": {
+        "Unnamed: 0.1": "int64",
+        "Unnamed: 0": "int64",
+        "track_id": "str",
+        "artists": "str",
+        "album_name": "str",
+        "track_name": "str",
+        "popularity": "int64",
+        "duration_ms": "int64",
+        "explicit": "bool",
+        "danceability": "float64",
+        "energy": "float64",
+        "key": "int64",
+        "loudness": "float64",
+        "mode": "int64",
+        "speechiness": "float64",
+        "acousticness": "float64",
+        "instrumentalness": "float64",
+        "liveness": "float64",
+        "valence": "float64",
+        "tempo": "float64",
+        "time_signature": "int64",
+        "track_genre": "str"
+      },
+      "missing_per_col": {
+        "Unnamed: 0.1": 0,
+        "Unnamed: 0": 0,
+        "track_id": 0,
+        "artists": 1,
+        "album_name": 1,
+        "track_name": 1,
+        "popularity": 0,
+        "duration_ms": 0,
+        "explicit": 0,
+        "danceability": 0,
+        "energy": 0,
+        "key": 0,
+        "loudness": 0,
+        "mode": 0,
+        "speechiness": 0,
+        "acousticness": 0,
+        "instrumentalness": 0,
+        "liveness": 0,
+        "valence": 0,
+        "tempo": 0,
+        "time_signature": 0,
+        "track_genre": 0
+      },
+      "total_missing_cells": 3,
+      "exact_duplicates_all_cols": 0,
+      "head_5": [
+        {
+          "Unnamed: 0.1": 0,
+          "Unnamed: 0": 0,
+          "track_id": "5SuOikwiRyPMVoIQDJUgSV",
+          "artists": "Gen Hoshino",
+          "album_name": "Comedy",
+          "track_name": "Comedy",
+          "popularity": 73,
+          "duration_ms": 230666,
+          "explicit": false,
+          "danceability": 0.676,
+          "energy": 0.461,
+          "key": 1,
+          "loudness": -6.746,
+          "mode": 0,
+          "speechiness": 0.143,
+          "acousticness": 0.0322,
+          "instrumentalness": 1.01e-06,
+          "liveness": 0.358,
+          "valence": 0.715,
+          "tempo": 87.917,
+          "time_signature": 4,
+          "track_genre": "acoustic"
+        },
+        {
+          "Unnamed: 0.1": 1,
+          "Unnamed: 0": 1,
+          "track_id": "4qPNDBW1i3p13qLCt0Ki3A",
+          "artists": "Ben Woodward",
+          "album_name": "Ghost (Acoustic)",
+          "track_name": "Ghost - Acoustic",
+          "popularity": 55,
+          "duration_ms": 149610,
+          "explicit": false,
+          "danceability": 0.42,
+          "energy": 0.166,
+          "key": 1,
+          "loudness": -17.235,
+          "mode": 1,
+          "speechiness": 0.0763,
+          "acousticness": 0.924,
+          "instrumentalness": 5.56e-06,
+          "liveness": 0.101,
+          "valence": 0.267,
+          "tempo": 77.489,
+          "time_signature": 4,
+          "track_genre": "acoustic"
+        },
+        {
+          "Unnamed: 0.1": 2,
+          "Unnamed: 0": 2,
+          "track_id": "1iJBSr7s7jYXzM8EGcbK5b",
+          "artists": "Ingrid Michaelson;ZAYN",
+          "album_name": "To Begin Again",
+          "track_name": "To Begin Again",
+          "popularity": 57,
+          "duration_ms": 210826,
+          "explicit": false,
+          "danceability": 0.438,
+          "energy": 0.359,
+          "key": 0,
+          "loudness": -9.734,
+          "mode": 1,
+          "speechiness": 0.0557,
+          "acousticness": 0.21,
+          "instrumentalness": 0.0,
+          "liveness": 0.117,
+          "valence": 0.12,
+          "tempo": 76.332,
+          "time_signature": 4,
+          "track_genre": "acoustic"
+        },
+        {
+          "Unnamed: 0.1": 3,
+          "Unnamed: 0": 3,
+          "track_id": "6lfxq3CG4xtTiEg7opyCyx",
+          "artists": "Kina Grannis",
+          "album_name": "Crazy Rich Asians (Original Motion Picture Soundtrack)",
+          "track_name": "Can't Help Falling In Love",
+          "popularity": 71,
+          "duration_ms": 201933,
+          "explicit": false,
+          "danceability": 0.266,
+          "energy": 0.0596,
+          "key": 0,
+          "loudness": -18.515,
+          "mode": 1,
+          "speechiness": 0.0363,
+          "acousticness": 0.905,
+          "instrumentalness": 7.07e-05,
+          "liveness": 0.132,
+          "valence": 0.143,
+          "tempo": 181.74,
+          "time_signature": 3,
+          "track_genre": "acoustic"
+        },
+        {
+          "Unnamed: 0.1": 4,
+          "Unnamed: 0": 4,
+          "track_id": "5vjLSffimiIP26QG5WcN2K",
+          "artists": "Chord Overstreet",
+          "album_name": "Hold On",
+          "track_name": "Hold On",
+          "popularity": 82,
+          "duration_ms": 198853,
+          "explicit": false,
+          "danceability": 0.618,
+          "energy": 0.443,
+          "key": 2,
+          "loudness": -9.681,
+          "mode": 1,
+          "speechiness": 0.0526,
+          "acousticness": 0.469,
+          "instrumentalness": 0.0,
+          "liveness": 0.0829,
+          "valence": 0.167,
+          "tempo": 119.949,
+          "time_signature": 4,
+          "track_genre": "acoustic"
+        }
+      ],
+      "numeric_summary_raw": {
+        "popularity": {
+          "mean": 33.2385350877193,
+          "std": 22.30507849337216,
+          "min": 0.0,
+          "max": 100.0
+        },
+        "duration_ms": {
+          "mean": 228029.15311403509,
+          "std": 107297.71264491302,
+          "min": 0.0,
+          "max": 5237295.0
+        },
+        "danceability": {
+          "mean": 0.5668000657894736,
+          "std": 0.17354217360214558,
+          "min": 0.0,
+          "max": 0.985
+        },
+        "energy": {
+          "mean": 0.6413827583964913,
+          "std": 0.2515290688025413,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "loudness": {
+          "mean": -8.258960368421052,
+          "std": 5.02933664504159,
+          "min": -49.531,
+          "max": 4.532
+        },
+        "speechiness": {
+          "mean": 0.08465211228070176,
+          "std": 0.10573236443651274,
+          "min": 0.0,
+          "max": 0.965
+        },
+        "acousticness": {
+          "mean": 0.31491006248000003,
+          "std": 0.332522702305972,
+          "min": 0.0,
+          "max": 0.996
+        },
+        "instrumentalness": {
+          "mean": 0.15604958922122808,
+          "std": 0.3095548483854693,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "liveness": {
+          "mean": 0.21355283605263156,
+          "std": 0.1903776989748307,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "valence": {
+          "mean": 0.47406823097368417,
+          "std": 0.25926106438351787,
+          "min": 0.0,
+          "max": 0.995
+        },
+        "tempo": {
+          "mean": 122.1478372894737,
+          "std": 29.978196920075717,
+          "min": 0.0,
+          "max": 243.372
+        }
+      }
+    },
+    "rows_after_8genre_filter": 8000,
+    "dropped_columns": [
+      "Unnamed: 0.1",
+      "Unnamed: 0"
+    ],
+    "drop_reason": "Kolom indeks redundan bawaan hasil ekspor CSV yang tidak memiliki makna analitis.",
+    "cols_after_drop": 20,
+    "missing_8genre_per_col": {
+      "track_id": 0,
+      "artists": 0,
+      "album_name": 0,
+      "track_name": 0,
+      "popularity": 0,
+      "duration_ms": 0,
+      "explicit": 0,
+      "danceability": 0,
+      "energy": 0,
+      "key": 0,
+      "loudness": 0,
+      "mode": 0,
+      "speechiness": 0,
+      "acousticness": 0,
+      "instrumentalness": 0,
+      "liveness": 0,
+      "valence": 0,
+      "tempo": 0,
+      "time_signature": 0,
+      "track_genre": 0
+    },
+    "total_missing_8genre": 0,
+    "valid_zeros_preserved": {
+      "popularity_eq_0": 2241,
+      "instrumentalness_eq_0": 2805,
+      "acousticness_eq_0": 0,
+      "speechiness_eq_0": 4
+    },
+    "valid_zeros_after_clean": {
+      "popularity_eq_0": 2212,
+      "instrumentalness_eq_0": 2789,
+      "acousticness_eq_0": 0,
+      "speechiness_eq_0": 4
+    },
+    "imputation_log": [],
+    "exact_duplicates_removed": 94,
+    "N_clean": 7906,
+    "genre_counts_clean": {
+      "acoustic": 1000,
+      "ambient": 999,
+      "classical": 933,
+      "edm": 993,
+      "hip-hop": 991,
+      "jazz": 999,
+      "metal": 998,
+      "pop": 993
+    }
+  },
+  "normality_population_N": {
+    "popularity": {
+      "n": 7906,
+      "mean": 34.98937515810777,
+      "std_ddof1": 29.53708013302481,
+      "ks_stat": 0.2074905767988134,
+      "ks_pvalue": 5.128918160936407e-299,
+      "sw_stat": 0.853310669506827,
+      "sw_pvalue": 4.503925725364961e-65,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "duration_ms": {
+      "n": 7906,
+      "mean": 219528.29736908677,
+      "std_ddof1": 105458.3037095305,
+      "ks_stat": 0.13553984435580857,
+      "ks_pvalue": 3.888923700440045e-127,
+      "sw_stat": 0.7048203741369645,
+      "sw_pvalue": 1.350081144758059e-79,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "danceability": {
+      "n": 7906,
+      "mean": 0.5369965342777637,
+      "std_ddof1": 0.18045125701280168,
+      "ks_stat": 0.032075157177452795,
+      "ks_pvalue": 1.680270744699151e-07,
+      "sw_stat": 0.9908249644244511,
+      "sw_pvalue": 3.2244739758505814e-22,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "energy": {
+      "n": 7906,
+      "mean": 0.5153835183405009,
+      "std_ddof1": 0.2881294187631236,
+      "ks_stat": 0.07251339255654077,
+      "ks_pvalue": 1.3500933151425326e-36,
+      "sw_stat": 0.948108515107168,
+      "sw_pvalue": 2.957157021762084e-46,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "loudness": {
+      "n": 7906,
+      "mean": -10.338443081204149,
+      "std_ddof1": 7.15080738059833,
+      "ks_stat": 0.16445461587387344,
+      "ks_pvalue": 2.533608557292252e-187,
+      "sw_stat": 0.8416815137914575,
+      "sw_pvalue": 1.3862863191904483e-66,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "speechiness": {
+      "n": 7906,
+      "mean": 0.06784198077409562,
+      "std_ddof1": 0.06752242248197571,
+      "ks_stat": 0.25870916509653397,
+      "ks_pvalue": 0.0,
+      "sw_stat": 0.5634106826073737,
+      "sw_pvalue": 2.2242048441133407e-88,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "acousticness": {
+      "n": 7906,
+      "mean": 0.45538957903744,
+      "std_ddof1": 0.3854461580136658,
+      "ks_stat": 0.15592343495350908,
+      "ks_pvalue": 2.47473127013775e-168,
+      "sw_stat": 0.8455216984855196,
+      "sw_pvalue": 4.269357603065483e-66,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "instrumentalness": {
+      "n": 7906,
+      "mean": 0.1877700108816089,
+      "std_ddof1": 0.346119406879377,
+      "ks_stat": 0.3993750716960015,
+      "ks_pvalue": 0.0,
+      "sw_stat": 0.563960028140987,
+      "sw_pvalue": 2.3778289952882405e-88,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "liveness": {
+      "n": 7906,
+      "mean": 0.17082509486465977,
+      "std_ddof1": 0.13090578993876212,
+      "ks_stat": 0.21800070602849148,
+      "ks_pvalue": 0.0,
+      "sw_stat": 0.7290252001975845,
+      "sw_pvalue": 9.722081373011473e-78,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "valence": {
+      "n": 7906,
+      "mean": 0.42525237794080445,
+      "std_ddof1": 0.24340327007073098,
+      "ks_stat": 0.058378741522502275,
+      "ks_pvalue": 7.303387179214414e-24,
+      "sw_stat": 0.9695563561391982,
+      "sw_pvalue": 7.002239122569372e-38,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    },
+    "tempo": {
+      "n": 7906,
+      "mean": 117.36069706551986,
+      "std_ddof1": 30.379104231791562,
+      "ks_stat": 0.05202414354665924,
+      "ks_pvalue": 4.892091470836926e-19,
+      "sw_stat": 0.9822493610148799,
+      "sw_pvalue": 2.7095623291903857e-30,
+      "sw_note": "N > 5.000: p-value Shapiro-Wilk bersifat aproksimasi; Kolmogorov-Smirnov digunakan sebagai acuan utama.",
+      "decision_ks": "Tidak Normal (Tolak H0)"
+    }
+  },
+  "eda_population_N": {
+    "N": 7906,
+    "popularity_by_explicit": {
+      "explicit_true": {
+        "count": 693,
+        "mean": 35.34199134199134,
+        "median": 28.0,
+        "std": 34.66807822008473
+      },
+      "explicit_false": {
+        "count": 7213,
+        "mean": 34.95549701927076,
+        "median": 42.0,
+        "std": 28.998916332152053
+      }
+    },
+    "danceability_gte_0_5": {
+      "count": 4647,
+      "proportion": 0.5877814318239312,
+      "percentage": 58.778143182393116
+    },
+    "energy_by_genre": {
+      "metal": {
+        "count": 998,
+        "mean": 0.8405020040080161,
+        "median": 0.89,
+        "std": 0.14424560958186194
+      },
+      "edm": {
+        "count": 993,
+        "mean": 0.7562578046324271,
+        "median": 0.77,
+        "std": 0.11655346275186199
+      },
+      "hip-hop": {
+        "count": 991,
+        "mean": 0.6823612512613522,
+        "median": 0.69,
+        "std": 0.1459286413135011
+      },
+      "pop": {
+        "count": 993,
+        "mean": 0.6055015105740181,
+        "median": 0.618,
+        "std": 0.17756237615877804
+      },
+      "acoustic": {
+        "count": 1000,
+        "mean": 0.43536810000000004,
+        "median": 0.3945,
+        "std": 0.2363184169856354
+      },
+      "jazz": {
+        "count": 999,
+        "mean": 0.35320463463463464,
+        "median": 0.332,
+        "std": 0.1858174013226701
+      },
+      "ambient": {
+        "count": 999,
+        "mean": 0.23725704704704706,
+        "median": 0.178,
+        "std": 0.2105492670395473
+      },
+      "classical": {
+        "count": 933,
+        "mean": 0.19519268595927117,
+        "median": 0.144,
+        "std": 0.18173800666377196
+      }
+    },
+    "explicit_by_genre": {
+      "hip-hop": {
+        "count": 991,
+        "explicit_count": 314,
+        "explicit_pct": 31.685166498486378
+      },
+      "metal": {
+        "count": 998,
+        "explicit_count": 142,
+        "explicit_pct": 14.228456913827655
+      },
+      "edm": {
+        "count": 993,
+        "explicit_count": 105,
+        "explicit_pct": 10.574018126888216
+      },
+      "pop": {
+        "count": 993,
+        "explicit_count": 72,
+        "explicit_pct": 7.250755287009064
+      },
+      "acoustic": {
+        "count": 1000,
+        "explicit_count": 52,
+        "explicit_pct": 5.2
+      },
+      "ambient": {
+        "count": 999,
+        "explicit_count": 5,
+        "explicit_pct": 0.5005005005005005
+      },
+      "jazz": {
+        "count": 999,
+        "explicit_count": 3,
+        "explicit_pct": 0.3003003003003003
+      },
+      "classical": {
+        "count": 933,
+        "explicit_count": 0,
+        "explicit_pct": 0.0
+      }
+    },
+    "initial_correlations": {
+      "danceability_vs_valence": {
+        "r": 0.5178433822888837,
+        "p_value": 0.0
+      },
+      "acousticness_vs_energy": {
+        "r": -0.8616571861855126,
+        "p_value": 0.0
+      },
+      "loudness_vs_energy": {
+        "r": 0.8352033036987553,
+        "p_value": 0.0
+      },
+      "danceability_vs_energy": {
+        "r": 0.43464710040235444,
+        "p_value": 0.0
+      },
+      "valence_vs_energy": {
+        "r": 0.3991117215968802,
+        "p_value": 3.57366776778565e-300
+      },
+      "tempo_vs_energy": {
+        "r": 0.22749805949247814,
+        "p_value": 2.423364176112696e-93
+      },
+      "explicit_num_vs_energy": {
+        "r": 0.21075252408231215,
+        "p_value": 4.461728611055661e-80
+      }
+    }
+  },
+  "sampling": {
+    "N": 7906,
+    "e": 0.05,
+    "denominator": 20.765000000000004,
+    "n_raw": 380.7368167589693,
+    "n_final": 381,
+    "random_state": 42,
+    "allocation_method": "Proportional Stratified Random Sampling (Largest Remainder Method)",
+    "strata": [
+      {
+        "genre": "acoustic",
+        "N_h": 1000,
+        "prop": 0.1264862130027827,
+        "pct": 12.64862130027827,
+        "exact_n_h": 48.19124715406021,
+        "floor_n_h": 48,
+        "remainder": 0.19124715406020698,
+        "n_h": 48
+      },
+      {
+        "genre": "ambient",
+        "N_h": 999,
+        "prop": 0.1263597267897799,
+        "pct": 12.635972678977991,
+        "exact_n_h": 48.14305590690615,
+        "floor_n_h": 48,
+        "remainder": 0.14305590690614878,
+        "n_h": 48
+      },
+      {
+        "genre": "classical",
+        "N_h": 933,
+        "prop": 0.11801163673159626,
+        "pct": 11.801163673159627,
+        "exact_n_h": 44.96243359473817,
+        "floor_n_h": 44,
+        "remainder": 0.9624335947381724,
+        "n_h": 45
+      },
+      {
+        "genre": "edm",
+        "N_h": 993,
+        "prop": 0.12560080951176322,
+        "pct": 12.560080951176323,
+        "exact_n_h": 47.853908423981785,
+        "floor_n_h": 47,
+        "remainder": 0.8539084239817853,
+        "n_h": 48
+      },
+      {
+        "genre": "hip-hop",
+        "N_h": 991,
+        "prop": 0.12534783708575764,
+        "pct": 12.534783708575764,
+        "exact_n_h": 47.75752592967366,
+        "floor_n_h": 47,
+        "remainder": 0.7575259296736618,
+        "n_h": 48
+      },
+      {
+        "genre": "jazz",
+        "N_h": 999,
+        "prop": 0.1263597267897799,
+        "pct": 12.635972678977991,
+        "exact_n_h": 48.14305590690615,
+        "floor_n_h": 48,
+        "remainder": 0.14305590690614878,
+        "n_h": 48
+      },
+      {
+        "genre": "metal",
+        "N_h": 998,
+        "prop": 0.12623324057677712,
+        "pct": 12.623324057677712,
+        "exact_n_h": 48.09486465975208,
+        "floor_n_h": 48,
+        "remainder": 0.09486465975208347,
+        "n_h": 48
+      },
+      {
+        "genre": "pop",
+        "N_h": 993,
+        "prop": 0.12560080951176322,
+        "pct": 12.560080951176323,
+        "exact_n_h": 47.853908423981785,
+        "floor_n_h": 47,
+        "remainder": 0.8539084239817853,
+        "n_h": 48
+      }
+    ]
+  },
+  "descriptive_sample_n": {
+    "numeric": {
+      "popularity": {
+        "n": 381,
+        "mean": 36.30183727034121,
+        "median": 40.0,
+        "mode": 0.0,
+        "sd": 29.51263283096841,
+        "variance": 870.9954966155545,
+        "min": 0.0,
+        "q1": 0.0,
+        "q2": 40.0,
+        "q3": 63.0,
+        "iqr": 63.0,
+        "max": 87.0,
+        "skewness": -0.0375256816775617,
+        "kurtosis": -1.521624996727206
+      },
+      "duration_ms": {
+        "n": 381,
+        "mean": 222475.07611548557,
+        "median": 205589.0,
+        "mode": 115506.0,
+        "sd": 96031.99081598295,
+        "variance": 9222143260.081034,
+        "min": 44680.0,
+        "q1": 168387.0,
+        "q2": 205589.0,
+        "q3": 256299.0,
+        "iqr": 87912.0,
+        "max": 980079.0,
+        "skewness": 2.412582032665169,
+        "kurtosis": 12.132448985761808
+      },
+      "danceability": {
+        "n": 381,
+        "mean": 0.5280199475065616,
+        "median": 0.539,
+        "mode": 0.593,
+        "sd": 0.18500229890747266,
+        "variance": 0.034225850601049865,
+        "min": 0.0713,
+        "q1": 0.403,
+        "q2": 0.539,
+        "q3": 0.672,
+        "iqr": 0.269,
+        "max": 0.909,
+        "skewness": -0.23866075396353387,
+        "kurtosis": -0.5511894996494204
+      },
+      "energy": {
+        "n": 381,
+        "mean": 0.5271103937007874,
+        "median": 0.557,
+        "mode": 0.499,
+        "sd": 0.28438441807118525,
+        "variance": 0.08087449724168669,
+        "min": 0.00248,
+        "q1": 0.287,
+        "q2": 0.557,
+        "q3": 0.769,
+        "iqr": 0.48200000000000004,
+        "max": 0.993,
+        "skewness": -0.2353139970167917,
+        "kurtosis": -1.1316967139010161
+      },
+      "loudness": {
+        "n": 381,
+        "mean": -10.244404199475065,
+        "median": -7.658,
+        "mode": -12.472,
+        "sd": 7.17209853341649,
+        "variance": 51.43899737303496,
+        "min": -39.507,
+        "q1": -12.588,
+        "q2": -7.658,
+        "q3": -5.412,
+        "iqr": 7.175999999999999,
+        "max": -1.421,
+        "skewness": -1.5289782056552768,
+        "kurtosis": 2.0144475542119094
+      },
+      "speechiness": {
+        "n": 381,
+        "mean": 0.06306876640419946,
+        "median": 0.0463,
+        "mode": 0.0378,
+        "sd": 0.048869200781813324,
+        "variance": 0.002388198785053184,
+        "min": 0.0232,
+        "q1": 0.0373,
+        "q2": 0.0463,
+        "q3": 0.0643,
+        "iqr": 0.026999999999999996,
+        "max": 0.334,
+        "skewness": 2.9189975690462506,
+        "kurtosis": 9.709404541469665
+      },
+      "acousticness": {
+        "n": 381,
+        "mean": 0.44642910753280834,
+        "median": 0.364,
+        "mode": 0.131,
+        "sd": 0.3853102992549522,
+        "variance": 0.1484640267119408,
+        "min": 5.64e-06,
+        "q1": 0.0456,
+        "q2": 0.364,
+        "q3": 0.864,
+        "iqr": 0.8184,
+        "max": 0.996,
+        "skewness": 0.17593441983474956,
+        "kurtosis": -1.6636268978008757
+      },
+      "instrumentalness": {
+        "n": 381,
+        "mean": 0.18038261291338584,
+        "median": 1.44e-05,
+        "mode": 0.0,
+        "sd": 0.3390363842176215,
+        "variance": 0.11494566982335869,
+        "min": 0.0,
+        "q1": 0.0,
+        "q2": 1.44e-05,
+        "q3": 0.0851,
+        "iqr": 0.0851,
+        "max": 0.978,
+        "skewness": 1.5368987838076047,
+        "kurtosis": 0.5417136778110474
+      },
+      "liveness": {
+        "n": 381,
+        "mean": 0.17934409448818894,
+        "median": 0.123,
+        "mode": 0.108,
+        "sd": 0.13813279555722532,
+        "variance": 0.019080669208454207,
+        "min": 0.04,
+        "q1": 0.0997,
+        "q2": 0.123,
+        "q3": 0.202,
+        "iqr": 0.10230000000000002,
+        "max": 0.834,
+        "skewness": 2.2388804327504643,
+        "kurtosis": 5.562699285992018
+      },
+      "valence": {
+        "n": 381,
+        "mean": 0.43118766404199466,
+        "median": 0.43,
+        "mode": 0.478,
+        "sd": 0.23493189086929786,
+        "variance": 0.055192993347423676,
+        "min": 0.0336,
+        "q1": 0.229,
+        "q2": 0.43,
+        "q3": 0.611,
+        "iqr": 0.382,
+        "max": 0.962,
+        "skewness": 0.10953804682243655,
+        "kurtosis": -0.8708187860329883
+      },
+      "tempo": {
+        "n": 381,
+        "mean": 116.9810472440945,
+        "median": 115.119,
+        "mode": 77.117,
+        "sd": 32.600314531222,
+        "variance": 1062.780507534604,
+        "min": 47.78,
+        "q1": 93.029,
+        "q2": 115.119,
+        "q3": 133.59,
+        "iqr": 40.56100000000001,
+        "max": 213.848,
+        "skewness": 0.4869028301166152,
+        "kurtosis": -0.16675451037086964
+      }
+    },
+    "categorical": {
+      "track_genre": [
+        {
+          "category": "acoustic",
+          "count": 48,
+          "percentage": 12.598425196850393
+        },
+        {
+          "category": "ambient",
+          "count": 48,
+          "percentage": 12.598425196850393
+        },
+        {
+          "category": "classical",
+          "count": 45,
+          "percentage": 11.811023622047244
+        },
+        {
+          "category": "edm",
+          "count": 48,
+          "percentage": 12.598425196850393
+        },
+        {
+          "category": "hip-hop",
+          "count": 48,
+          "percentage": 12.598425196850393
+        },
+        {
+          "category": "jazz",
+          "count": 48,
+          "percentage": 12.598425196850393
+        },
+        {
+          "category": "metal",
+          "count": 48,
+          "percentage": 12.598425196850393
+        },
+        {
+          "category": "pop",
+          "count": 48,
+          "percentage": 12.598425196850393
+        }
+      ],
+      "explicit": [
+        {
+          "category": "False",
+          "count": 350,
+          "percentage": 91.86351706036746
+        },
+        {
+          "category": "True",
+          "count": 31,
+          "percentage": 8.136482939632545
+        }
+      ],
+      "mode": [
+        {
+          "category": "0",
+          "count": 149,
+          "percentage": 39.107611548556434
+        },
+        {
+          "category": "1",
+          "count": 232,
+          "percentage": 60.892388451443566
+        }
+      ]
+    },
+    "genre_means_sample": {
+      "metal": {
+        "energy": 0.8417083333333334,
+        "danceability": 0.4549375,
+        "valence": 0.39811250000000004,
+        "acousticness": 0.042852888958333335
+      },
+      "edm": {
+        "energy": 0.7570625,
+        "danceability": 0.6385625,
+        "valence": 0.4957291666666667,
+        "acousticness": 0.11684812500000001
+      },
+      "hip-hop": {
+        "energy": 0.678875,
+        "danceability": 0.7166458333333333,
+        "valence": 0.5562708333333334,
+        "acousticness": 0.18795479166666665
+      },
+      "pop": {
+        "energy": 0.63025,
+        "danceability": 0.6125625,
+        "valence": 0.5150041666666666,
+        "acousticness": 0.32358604166666666
+      },
+      "acoustic": {
+        "energy": 0.5030520833333333,
+        "danceability": 0.5790833333333333,
+        "valence": 0.45865625,
+        "acousticness": 0.5261931249999999
+      },
+      "jazz": {
+        "energy": 0.33777708333333334,
+        "danceability": 0.5264375,
+        "valence": 0.52375,
+        "acousticness": 0.7565624999999999
+      },
+      "ambient": {
+        "energy": 0.24566020833333332,
+        "danceability": 0.3393333333333333,
+        "valence": 0.204225,
+        "acousticness": 0.7535088583333334
+      },
+      "classical": {
+        "energy": 0.20219044444444445,
+        "danceability": 0.3451688888888889,
+        "valence": 0.28885777777777777,
+        "acousticness": 0.8917596911111111
+      }
+    }
+  },
+  "hypothesis_tests": {
+    "uji_hipotesis_1": {
+      "method": "Uji 2 Rataan Kasus (e): Uji t' (sigma1 != sigma2 tidak diketahui, Slide W10 hal. 4)",
+      "variance_test_prerequisite": {
+        "method": "Uji F Rasio 2 Variansi (Slide W10 hal. 14 & 16, Dua Arah)",
+        "alpha": 0.05,
+        "v1": 30,
+        "v2": 349,
+        "s1_sq": 1342.898924731183,
+        "s2_sq": 827.1481293491609,
+        "f_hitung": 1.6235289388707668,
+        "f_bawah": 0.5509894780115152,
+        "f_atas": 1.6085468164975965,
+        "p_value": 0.04558118478049845,
+        "decision": "Tolak H0",
+        "selected_mean_case": "Kasus (e): Unpooled t'-test / Welch (sigma1 != sigma2)"
+      },
+      "alpha": 0.05,
+      "d0": 0.0,
+      "group1_explicit_true": {
+        "n": 31,
+        "mean": 44.03225806451613,
+        "sd": 36.645585337543494,
+        "var": 1342.898924731183,
+        "var_over_n": 43.3193201526188
+      },
+      "group2_explicit_false": {
+        "n": 350,
+        "mean": 35.61714285714286,
+        "sd": 28.76018305486182,
+        "var": 827.1481293491609,
+        "var_over_n": 2.363280369569031
+      },
+      "mean_diff": 8.415115207373269,
+      "se_diff": 6.758890480114901,
+      "t_manual": 1.2450438769693177,
+      "df_welch": 33.35404673770344,
+      "v_table_int": 33,
+      "t_crit_two_tailed": 2.0336952015382876,
+      "t_crit_table_int": 2.0345152974493383,
+      "p_value_manual": 0.2217923790731429,
+      "ci_95_manual": {
+        "low": -5.330407929759218,
+        "high": 22.160638344505756,
+        "contains_zero": true
+      },
+      "python_confirmation": {
+        "t_stat": 1.2450438769693177,
+        "df": 33.35404673770344,
+        "p_value": 0.2217923790731429,
+        "ci_95_low": -5.330407929759218,
+        "ci_95_high": 22.160638344505756,
+        "diff_t_abs": 0.0,
+        "diff_p_abs": 0.0
+      },
+      "decision": "Gagal menolak H0"
+    },
+    "uji_hipotesis_2": {
+      "method": "Uji Proporsi Sampel Besar (Slide W10 hal. 9-10, Satu Sisi Kanan H1: p > 0,50)",
+      "alpha": 0.05,
+      "p0": 0.5,
+      "q0": 0.5,
+      "x_danceability_gte_0_5": 217,
+      "n": 381,
+      "p_hat": 0.5695538057742782,
+      "q_hat": 0.43044619422572183,
+      "se_0": 0.025615775978927998,
+      "z_manual": 2.715272253766366,
+      "z_crit_right_tailed": 1.6448536269514722,
+      "p_value_manual": 0.00331106530576181,
+      "se_phat": 0.02536672071738048,
+      "z_95_two_tailed": 1.959963984540054,
+      "ci_95_two_tailed_manual": {
+        "low": 0.5198359467623264,
+        "high": 0.61927166478623,
+        "above_0_50": true
+      },
+      "ci_95_one_tailed_lower": 0.5278292631984298,
+      "python_confirmation": {
+        "z_stat": 2.715272253766366,
+        "p_value": 0.00331106530576181,
+        "ci_95_low": 0.5198359467623264,
+        "ci_95_high": 0.61927166478623,
+        "diff_z_abs": 0.0,
+        "diff_p_abs": 0.0
+      },
+      "decision": "Tolak H0"
+    }
+  },
+  "anova_and_chisquare": {
+    "anova": {
+      "method": "One-Way ANOVA Ukuran Sampel Berbeda (Slide W12 hal. 13-15: SST, SSK, SSE)",
+      "N": 381,
+      "k": 8,
+      "grand_mean": 0.5271103937007874,
+      "T_dot_dot": 200.82906000000003,
+      "sum_all_y_sq": 136.59139383500002,
+      "sum_T_sq_over_nj": 125.06555927036096,
+      "correction_factor": 105.85908488315908,
+      "group_stats": {
+        "acoustic": {
+          "n_j": 48,
+          "T_dot_j": 24.146500000000003,
+          "T_dot_j_sq_over_nj": 12.146947130208337,
+          "sum_y_sq_j": 14.576140250000002,
+          "mean": 0.5030520833333334,
+          "sd": 0.22734326468045493
+        },
+        "ambient": {
+          "n_j": 48,
+          "T_dot_j": 11.791690000000001,
+          "T_dot_j_sq_over_nj": 2.8967490220020835,
+          "sum_y_sq_j": 4.8506012209,
+          "mean": 0.24566020833333335,
+          "sd": 0.20389046907790156
+        },
+        "classical": {
+          "n_j": 45,
+          "T_dot_j": 9.098569999999997,
+          "T_dot_j_sq_over_nj": 1.8396439121088877,
+          "sum_y_sq_j": 3.3549091341,
+          "mean": 0.20219044444444437,
+          "sd": 0.18557436771909916
+        },
+        "edm": {
+          "n_j": 48,
+          "T_dot_j": 36.339,
+          "T_dot_j_sq_over_nj": 27.5108941875,
+          "sum_y_sq_j": 28.179709000000003,
+          "mean": 0.7570625,
+          "sd": 0.11928999284775325
+        },
+        "hip-hop": {
+          "n_j": 48,
+          "T_dot_j": 32.586,
+          "T_dot_j_sq_over_nj": 22.121820749999998,
+          "sum_y_sq_j": 23.092185999999998,
+          "mean": 0.678875,
+          "sd": 0.14368740080096157
+        },
+        "jazz": {
+          "n_j": 48,
+          "T_dot_j": 16.2133,
+          "T_dot_j_sq_over_nj": 5.476481185208333,
+          "sum_y_sq_j": 6.945960230000001,
+          "mean": 0.33777708333333334,
+          "sd": 0.17682056325923198
+        },
+        "metal": {
+          "n_j": 48,
+          "T_dot_j": 40.402,
+          "T_dot_j_sq_over_nj": 34.006700083333335,
+          "sum_y_sq_j": 35.147189999999995,
+          "mean": 0.8417083333333334,
+          "sd": 0.1557746542535127
+        },
+        "pop": {
+          "n_j": 48,
+          "T_dot_j": 30.251999999999995,
+          "T_dot_j_sq_over_nj": 19.066322999999993,
+          "sum_y_sq_j": 20.444698000000002,
+          "mean": 0.6302499999999999,
+          "sd": 0.17125165009299756
+        }
+      },
+      "SSK": 19.20647438720188,
+      "SSE": 11.525834564639055,
+      "SST": 30.732308951840935,
+      "v1": 7,
+      "v2": 373,
+      "v_total": 380,
+      "MSK": 2.743782055314554,
+      "MSE": 0.030900360763107388,
+      "F_manual": 88.79449907880736,
+      "F_crit": 2.0341454949283846,
+      "p_value_manual": 1.6740154461938531e-75,
+      "python_confirmation": {
+        "scipy_F": 88.79449907880783,
+        "scipy_p": 1.6740154461928937e-75,
+        "statsmodels_F": 88.79449907880804,
+        "statsmodels_p": 1.6740154461923902e-75
+      },
+      "decision": "Tolak H0",
+      "tukey_hsd": {
+        "note": "Slide W12 hal. 27 menyebut uji lanjut (misal Tukey) diperlukan untuk melacak pasangan berbeda, dijalankan sebagai pelengkap analitis di Python.",
+        "total_pairs": 28,
+        "significant_count": 23,
+        "non_significant_count": 5,
+        "top_significant_pairs": [
+          {
+            "group1": "classical",
+            "group2": "metal",
+            "meandiff": 0.6395,
+            "abs_meandiff": 0.6395,
+            "p_adj": 0.0,
+            "lower": 0.5283,
+            "upper": 0.7507,
+            "reject": true
+          },
+          {
+            "group1": "ambient",
+            "group2": "metal",
+            "meandiff": 0.596,
+            "abs_meandiff": 0.596,
+            "p_adj": 0.0,
+            "lower": 0.4867,
+            "upper": 0.7054,
+            "reject": true
+          },
+          {
+            "group1": "classical",
+            "group2": "edm",
+            "meandiff": 0.5549,
+            "abs_meandiff": 0.5549,
+            "p_adj": 0.0,
+            "lower": 0.4437,
+            "upper": 0.6661,
+            "reject": true
+          },
+          {
+            "group1": "ambient",
+            "group2": "edm",
+            "meandiff": 0.5114,
+            "abs_meandiff": 0.5114,
+            "p_adj": 0.0,
+            "lower": 0.402,
+            "upper": 0.6208,
+            "reject": true
+          },
+          {
+            "group1": "jazz",
+            "group2": "metal",
+            "meandiff": 0.5039,
+            "abs_meandiff": 0.5039,
+            "p_adj": 0.0,
+            "lower": 0.3946,
+            "upper": 0.6133,
+            "reject": true
+          },
+          {
+            "group1": "classical",
+            "group2": "hip-hop",
+            "meandiff": 0.4767,
+            "abs_meandiff": 0.4767,
+            "p_adj": 0.0,
+            "lower": 0.3655,
+            "upper": 0.5879,
+            "reject": true
+          },
+          {
+            "group1": "ambient",
+            "group2": "hip-hop",
+            "meandiff": 0.4332,
+            "abs_meandiff": 0.4332,
+            "p_adj": 0.0,
+            "lower": 0.3238,
+            "upper": 0.5426,
+            "reject": true
+          },
+          {
+            "group1": "classical",
+            "group2": "pop",
+            "meandiff": 0.4281,
+            "abs_meandiff": 0.4281,
+            "p_adj": 0.0,
+            "lower": 0.3169,
+            "upper": 0.5392,
+            "reject": true
+          }
+        ],
+        "non_significant_pairs": [
+          {
+            "group1": "ambient",
+            "group2": "classical",
+            "meandiff": -0.0435,
+            "abs_meandiff": 0.0435,
+            "p_adj": 0.934,
+            "lower": -0.1547,
+            "upper": 0.0677,
+            "reject": false
+          },
+          {
+            "group1": "hip-hop",
+            "group2": "pop",
+            "meandiff": -0.0486,
+            "abs_meandiff": 0.0486,
+            "p_adj": 0.8767,
+            "lower": -0.158,
+            "upper": 0.0608,
+            "reject": false
+          },
+          {
+            "group1": "edm",
+            "group2": "hip-hop",
+            "meandiff": -0.0782,
+            "abs_meandiff": 0.0782,
+            "p_adj": 0.3669,
+            "lower": -0.1876,
+            "upper": 0.0312,
+            "reject": false
+          },
+          {
+            "group1": "edm",
+            "group2": "metal",
+            "meandiff": 0.0846,
+            "abs_meandiff": 0.0846,
+            "p_adj": 0.2649,
+            "lower": -0.0247,
+            "upper": 0.194,
+            "reject": false
+          },
+          {
+            "group1": "ambient",
+            "group2": "jazz",
+            "meandiff": 0.0921,
+            "abs_meandiff": 0.0921,
+            "p_adj": 0.1714,
+            "lower": -0.0173,
+            "upper": 0.2015,
+            "reject": false
+          }
+        ],
+        "all_28_pairs": [
+          {
+            "group1": "acoustic",
+            "group2": "ambient",
+            "meandiff": -0.2574,
+            "abs_meandiff": 0.2574,
+            "p_adj": 0.0,
+            "lower": -0.3668,
+            "upper": -0.148,
+            "reject": true
+          },
+          {
+            "group1": "acoustic",
+            "group2": "classical",
+            "meandiff": -0.3009,
+            "abs_meandiff": 0.3009,
+            "p_adj": 0.0,
+            "lower": -0.412,
+            "upper": -0.1897,
+            "reject": true
+          },
+          {
+            "group1": "acoustic",
+            "group2": "edm",
+            "meandiff": 0.254,
+            "abs_meandiff": 0.254,
+            "p_adj": 0.0,
+            "lower": 0.1446,
+            "upper": 0.3634,
+            "reject": true
+          },
+          {
+            "group1": "acoustic",
+            "group2": "hip-hop",
+            "meandiff": 0.1758,
+            "abs_meandiff": 0.1758,
+            "p_adj": 0.0,
+            "lower": 0.0664,
+            "upper": 0.2852,
+            "reject": true
+          },
+          {
+            "group1": "acoustic",
+            "group2": "jazz",
+            "meandiff": -0.1653,
+            "abs_meandiff": 0.1653,
+            "p_adj": 0.0002,
+            "lower": -0.2747,
+            "upper": -0.0559,
+            "reject": true
+          },
+          {
+            "group1": "acoustic",
+            "group2": "metal",
+            "meandiff": 0.3387,
+            "abs_meandiff": 0.3387,
+            "p_adj": 0.0,
+            "lower": 0.2293,
+            "upper": 0.448,
+            "reject": true
+          },
+          {
+            "group1": "acoustic",
+            "group2": "pop",
+            "meandiff": 0.1272,
+            "abs_meandiff": 0.1272,
+            "p_adj": 0.0104,
+            "lower": 0.0178,
+            "upper": 0.2366,
+            "reject": true
+          },
+          {
+            "group1": "ambient",
+            "group2": "classical",
+            "meandiff": -0.0435,
+            "abs_meandiff": 0.0435,
+            "p_adj": 0.934,
+            "lower": -0.1547,
+            "upper": 0.0677,
+            "reject": false
+          },
+          {
+            "group1": "ambient",
+            "group2": "edm",
+            "meandiff": 0.5114,
+            "abs_meandiff": 0.5114,
+            "p_adj": 0.0,
+            "lower": 0.402,
+            "upper": 0.6208,
+            "reject": true
+          },
+          {
+            "group1": "ambient",
+            "group2": "hip-hop",
+            "meandiff": 0.4332,
+            "abs_meandiff": 0.4332,
+            "p_adj": 0.0,
+            "lower": 0.3238,
+            "upper": 0.5426,
+            "reject": true
+          },
+          {
+            "group1": "ambient",
+            "group2": "jazz",
+            "meandiff": 0.0921,
+            "abs_meandiff": 0.0921,
+            "p_adj": 0.1714,
+            "lower": -0.0173,
+            "upper": 0.2015,
+            "reject": false
+          },
+          {
+            "group1": "ambient",
+            "group2": "metal",
+            "meandiff": 0.596,
+            "abs_meandiff": 0.596,
+            "p_adj": 0.0,
+            "lower": 0.4867,
+            "upper": 0.7054,
+            "reject": true
+          },
+          {
+            "group1": "ambient",
+            "group2": "pop",
+            "meandiff": 0.3846,
+            "abs_meandiff": 0.3846,
+            "p_adj": 0.0,
+            "lower": 0.2752,
+            "upper": 0.494,
+            "reject": true
+          },
+          {
+            "group1": "classical",
+            "group2": "edm",
+            "meandiff": 0.5549,
+            "abs_meandiff": 0.5549,
+            "p_adj": 0.0,
+            "lower": 0.4437,
+            "upper": 0.6661,
+            "reject": true
+          },
+          {
+            "group1": "classical",
+            "group2": "hip-hop",
+            "meandiff": 0.4767,
+            "abs_meandiff": 0.4767,
+            "p_adj": 0.0,
+            "lower": 0.3655,
+            "upper": 0.5879,
+            "reject": true
+          },
+          {
+            "group1": "classical",
+            "group2": "jazz",
+            "meandiff": 0.1356,
+            "abs_meandiff": 0.1356,
+            "p_adj": 0.0056,
+            "lower": 0.0244,
+            "upper": 0.2468,
+            "reject": true
+          },
+          {
+            "group1": "classical",
+            "group2": "metal",
+            "meandiff": 0.6395,
+            "abs_meandiff": 0.6395,
+            "p_adj": 0.0,
+            "lower": 0.5283,
+            "upper": 0.7507,
+            "reject": true
+          },
+          {
+            "group1": "classical",
+            "group2": "pop",
+            "meandiff": 0.4281,
+            "abs_meandiff": 0.4281,
+            "p_adj": 0.0,
+            "lower": 0.3169,
+            "upper": 0.5392,
+            "reject": true
+          },
+          {
+            "group1": "edm",
+            "group2": "hip-hop",
+            "meandiff": -0.0782,
+            "abs_meandiff": 0.0782,
+            "p_adj": 0.3669,
+            "lower": -0.1876,
+            "upper": 0.0312,
+            "reject": false
+          },
+          {
+            "group1": "edm",
+            "group2": "jazz",
+            "meandiff": -0.4193,
+            "abs_meandiff": 0.4193,
+            "p_adj": 0.0,
+            "lower": -0.5287,
+            "upper": -0.3099,
+            "reject": true
+          },
+          {
+            "group1": "edm",
+            "group2": "metal",
+            "meandiff": 0.0846,
+            "abs_meandiff": 0.0846,
+            "p_adj": 0.2649,
+            "lower": -0.0247,
+            "upper": 0.194,
+            "reject": false
+          },
+          {
+            "group1": "edm",
+            "group2": "pop",
+            "meandiff": -0.1268,
+            "abs_meandiff": 0.1268,
+            "p_adj": 0.0108,
+            "lower": -0.2362,
+            "upper": -0.0174,
+            "reject": true
+          },
+          {
+            "group1": "hip-hop",
+            "group2": "jazz",
+            "meandiff": -0.3411,
+            "abs_meandiff": 0.3411,
+            "p_adj": 0.0,
+            "lower": -0.4505,
+            "upper": -0.2317,
+            "reject": true
+          },
+          {
+            "group1": "hip-hop",
+            "group2": "metal",
+            "meandiff": 0.1628,
+            "abs_meandiff": 0.1628,
+            "p_adj": 0.0002,
+            "lower": 0.0535,
+            "upper": 0.2722,
+            "reject": true
+          },
+          {
+            "group1": "hip-hop",
+            "group2": "pop",
+            "meandiff": -0.0486,
+            "abs_meandiff": 0.0486,
+            "p_adj": 0.8767,
+            "lower": -0.158,
+            "upper": 0.0608,
+            "reject": false
+          },
+          {
+            "group1": "jazz",
+            "group2": "metal",
+            "meandiff": 0.5039,
+            "abs_meandiff": 0.5039,
+            "p_adj": 0.0,
+            "lower": 0.3946,
+            "upper": 0.6133,
+            "reject": true
+          },
+          {
+            "group1": "jazz",
+            "group2": "pop",
+            "meandiff": 0.2925,
+            "abs_meandiff": 0.2925,
+            "p_adj": 0.0,
+            "lower": 0.1831,
+            "upper": 0.4018,
+            "reject": true
+          },
+          {
+            "group1": "metal",
+            "group2": "pop",
+            "meandiff": -0.2115,
+            "abs_meandiff": 0.2115,
+            "p_adj": 0.0,
+            "lower": -0.3208,
+            "upper": -0.1021,
+            "reject": true
+          }
+        ]
+      }
+    },
+    "chi_square": {
+      "method": "Uji Chi-Square Independensi Tanpa Koreksi Yates (Slide W11 hal. 6-15)",
+      "initial_8x2_check": {
+        "r": 8,
+        "k": 2,
+        "v": 7,
+        "observed": {
+          "acoustic": {
+            "False": 46,
+            "True": 2
+          },
+          "ambient": {
+            "False": 48,
+            "True": 0
+          },
+          "classical": {
+            "False": 45,
+            "True": 0
+          },
+          "edm": {
+            "False": 45,
+            "True": 3
+          },
+          "hip-hop": {
+            "False": 32,
+            "True": 16
+          },
+          "jazz": {
+            "False": 48,
+            "True": 0
+          },
+          "metal": {
+            "False": 39,
+            "True": 9
+          },
+          "pop": {
+            "False": 47,
+            "True": 1
+          }
+        },
+        "expected": {
+          "acoustic": {
+            "False": 44.09448818897638,
+            "True": 3.905511811023622
+          },
+          "ambient": {
+            "False": 44.09448818897638,
+            "True": 3.905511811023622
+          },
+          "classical": {
+            "False": 41.338582677165356,
+            "True": 3.661417322834646
+          },
+          "edm": {
+            "False": 44.09448818897638,
+            "True": 3.905511811023622
+          },
+          "hip-hop": {
+            "False": 44.09448818897638,
+            "True": 3.905511811023622
+          },
+          "jazz": {
+            "False": 44.09448818897638,
+            "True": 3.905511811023622
+          },
+          "metal": {
+            "False": 44.09448818897638,
+            "True": 3.905511811023622
+          },
+          "pop": {
+            "False": 44.09448818897638,
+            "True": 3.905511811023622
+          }
+        },
+        "cells_expected_lt_5": 8,
+        "total_cells": 16,
+        "pct_cells_expected_lt_5": 50.0,
+        "min_expected": 3.661417322834646,
+        "violates_chi2_rule": true
+      },
+      "collapsed_3x2": {
+        "r": 3,
+        "k": 2,
+        "v": 2,
+        "rows": [
+          {
+            "macro_genre": "High-Intensity (Hip-Hop, EDM, Metal)",
+            "non_explicit_o": 116,
+            "non_explicit_e": 132.28346456692913,
+            "non_explicit_diff": -16.283464566929126,
+            "non_explicit_sq_diff": 265.15121830243635,
+            "non_explicit_contrib": 2.004416947881513,
+            "explicit_o": 28,
+            "explicit_e": 11.716535433070867,
+            "explicit_diff": 16.283464566929133,
+            "explicit_sq_diff": 265.1512183024366,
+            "explicit_contrib": 22.63051392769452,
+            "row_total": 144
+          },
+          {
+            "macro_genre": "Mainstream & Acoustic (Pop, Acoustic)",
+            "non_explicit_o": 93,
+            "non_explicit_e": 88.18897637795276,
+            "non_explicit_diff": 4.811023622047244,
+            "non_explicit_sq_diff": 23.145948291896588,
+            "non_explicit_contrib": 0.2624585208098988,
+            "explicit_o": 3,
+            "explicit_e": 7.811023622047244,
+            "explicit_diff": -4.811023622047244,
+            "explicit_sq_diff": 23.145948291896588,
+            "explicit_contrib": 2.9632413639827284,
+            "row_total": 96
+          },
+          {
+            "macro_genre": "Calm & Instrumental (Jazz, Ambient, Classical)",
+            "non_explicit_o": 141,
+            "non_explicit_e": 129.5275590551181,
+            "non_explicit_diff": 11.472440944881896,
+            "non_explicit_sq_diff": 131.61690123380262,
+            "non_explicit_contrib": 1.01613048368954,
+            "explicit_o": 0,
+            "explicit_e": 11.472440944881889,
+            "explicit_diff": -11.472440944881889,
+            "explicit_sq_diff": 131.61690123380245,
+            "explicit_contrib": 11.472440944881889,
+            "row_total": 141
+          }
+        ],
+        "col_totals": {
+          "non_explicit": 350,
+          "explicit": 31
+        },
+        "grand_total": 381,
+        "min_expected": 7.811023622047244,
+        "cells_expected_lt_5": 0,
+        "chi2_manual": 40.34920218894008,
+        "chi2_crit": 5.991464547107979,
+        "p_value_manual": 1.7309402231668198e-09,
+        "python_confirmation": {
+          "chi2_stat": 40.34920218894008,
+          "v": 2,
+          "p_value": 1.7309402231668198e-09,
+          "diff_chi2_abs": 0.0
+        },
+        "decision": "Tolak H0"
+      }
+    }
+  },
+  "correlation_and_regression": {
+    "pearson_correlations": [
+      {
+        "pair": "danceability vs valence",
+        "var_x": "danceability",
+        "var_y": "valence",
+        "n": 381,
+        "sum_x": 201.17559999999997,
+        "sum_y": 164.28249999999997,
+        "sum_x2": 119.23055298,
+        "sum_y2": 91.80992488999999,
+        "sum_xy": 96.22648050000001,
+        "x_bar": 0.5280199475065616,
+        "y_bar": 0.43118766404199466,
+        "S_xx": 13.005823228398967,
+        "S_yy": 20.973337472021015,
+        "S_xy": 9.482043473753322,
+        "r": 0.5741154657832263,
+        "r_squared": 0.32960856805149086,
+        "t_hitung": 13.6506906135579,
+        "v": 379,
+        "t_crit_two_tailed": 1.9662429720829218,
+        "p_value": 8.715424505848501e-35,
+        "interpretation": "Positif, Cukup",
+        "significant": true,
+        "decision": "Tolak H0"
+      },
+      {
+        "pair": "acousticness vs energy",
+        "var_x": "acousticness",
+        "var_y": "energy",
+        "n": 381,
+        "sum_x": 170.08948997,
+        "sum_y": 200.82906,
+        "sum_x2": 132.3492293585552,
+        "sum_y2": 136.59139383500002,
+        "sum_xy": 53.926474779260005,
+        "x_bar": 0.44642910753280834,
+        "y_bar": 0.5271103937007874,
+        "S_xx": 56.41633015053753,
+        "S_yy": 30.732308951840977,
+        "S_xy": -35.729463243192825,
+        "r": -0.8580774334237568,
+        "r_squared": 0.7362968817511018,
+        "t_hitung": -32.530328801514855,
+        "v": 379,
+        "t_crit_two_tailed": 1.9662429720829218,
+        "p_value": 9.544275741617798e-112,
+        "interpretation": "Negatif, Sangat kuat",
+        "significant": true,
+        "decision": "Tolak H0"
+      },
+      {
+        "pair": "loudness vs energy",
+        "var_x": "loudness",
+        "var_y": "energy",
+        "n": 381,
+        "sum_x": -3903.118,
+        "sum_y": 200.82906,
+        "sum_x2": 59531.937432,
+        "sum_y2": 136.59139383500002,
+        "sum_xy": -1410.74788184,
+        "x_bar": -10.244404199475065,
+        "y_bar": 0.5271103937007874,
+        "S_xx": 19546.819001753283,
+        "S_yy": 30.732308951840977,
+        "S_xy": 646.6261838006299,
+        "r": 0.8342911668731392,
+        "r_squared": 0.6960417511225442,
+        "t_hitung": 29.45983319851663,
+        "v": 379,
+        "t_crit_two_tailed": 1.9662429720829218,
+        "p_value": 4.827924062035498e-100,
+        "interpretation": "Positif, Sangat kuat",
+        "significant": true,
+        "decision": "Tolak H0"
+      },
+      {
+        "pair": "danceability vs energy",
+        "var_x": "danceability",
+        "var_y": "energy",
+        "n": 381,
+        "sum_x": 201.17559999999997,
+        "sum_y": 200.82906,
+        "sum_x2": 119.23055298,
+        "sum_y2": 136.59139383500002,
+        "sum_xy": 113.81068339799998,
+        "x_bar": 0.5280199475065616,
+        "y_bar": 0.5271103937007874,
+        "S_xx": 13.005823228398967,
+        "S_yy": 30.732308951840977,
+        "S_xy": 7.768933679007873,
+        "r": 0.38859293042721926,
+        "r_squared": 0.15100446557801367,
+        "t_hitung": 8.210352386539709,
+        "v": 379,
+        "t_crit_two_tailed": 1.9662429720829218,
+        "p_value": 3.5012597652297728e-15,
+        "interpretation": "Positif, Rendah",
+        "significant": true,
+        "decision": "Tolak H0"
+      },
+      {
+        "pair": "valence vs energy",
+        "var_x": "valence",
+        "var_y": "energy",
+        "n": 381,
+        "sum_x": 164.28249999999997,
+        "sum_y": 200.82906,
+        "sum_x2": 91.80992488999999,
+        "sum_y2": 136.59139383500002,
+        "sum_xy": 96.004522323,
+        "x_bar": 0.43118766404199466,
+        "y_bar": 0.5271103937007874,
+        "S_xx": 20.973337472021015,
+        "S_yy": 30.732308951840977,
+        "S_xy": 9.409509069850415,
+        "r": 0.3706257567809177,
+        "r_squared": 0.13736345158942795,
+        "t_hitung": 7.768573431849113,
+        "v": 379,
+        "t_crit_two_tailed": 1.9662429720829218,
+        "p_value": 7.514331760483167e-14,
+        "interpretation": "Positif, Rendah",
+        "significant": true,
+        "decision": "Tolak H0"
+      },
+      {
+        "pair": "tempo vs energy",
+        "var_x": "tempo",
+        "var_y": "energy",
+        "n": 381,
+        "sum_x": 44569.779,
+        "sum_y": 200.82906,
+        "sum_x2": 5617676.015721,
+        "sum_y2": 136.59139383500002,
+        "sum_xy": 24250.557564259998,
+        "x_bar": 116.9810472440945,
+        "y_bar": 0.5271103937007874,
+        "S_xx": 403856.592863149,
+        "S_yy": 30.732308951840977,
+        "S_xy": 757.3638084129125,
+        "r": 0.21497767626624023,
+        "r_squared": 0.046215401292832387,
+        "t_hitung": 4.285364982703135,
+        "v": 379,
+        "t_crit_two_tailed": 1.9662429720829218,
+        "p_value": 2.3163109978011776e-05,
+        "interpretation": "Positif, Rendah",
+        "significant": true,
+        "decision": "Tolak H0"
+      }
+    ],
+    "multiple_regression": {
+      "formula": "energy ~ acousticness + loudness + danceability + valence + tempo + explicit_num",
+      "nobs": 381,
+      "SSR": 26.06381635907681,
+      "SSE": 4.668492592764133,
+      "SST": 30.732308951840942,
+      "MSR": 4.343969393179468,
+      "MSE": 0.012482600515412121,
+      "Se": 0.11172555891743,
+      "rmse": 0.11069445062120802,
+      "r_squared": 0.8480917070019082,
+      "adj_r_squared": 0.8456546755634361,
+      "f_stat": 348.00195582771556,
+      "f_crit": 2.122833261009995,
+      "f_pvalue": 1.1562194371170743e-149,
+      "t_crit": 1.9663271832585472,
+      "v_model": 6,
+      "v_error": 374,
+      "simultaneous_decision": "Tolak H0 (Model Signifikan)",
+      "coefficients": [
+        {
+          "variable": "const",
+          "label": "Konstanta (a / Intercept)",
+          "coef_B": 0.901141182691351,
+          "std_err": 0.03796624171469848,
+          "t_stat": 23.73532754342861,
+          "p_value": 1.273500854687218e-76,
+          "ci_95_low": 0.8264871295615748,
+          "ci_95_high": 0.9757952358211273,
+          "significant": true
+        },
+        {
+          "variable": "acousticness",
+          "label": "acousticness",
+          "coef_B": -0.39877275001553797,
+          "std_err": 0.02182210196619802,
+          "t_stat": -18.273801058817735,
+          "p_value": 9.030043856104188e-54,
+          "ci_95_low": -0.4416821423075129,
+          "ci_95_high": -0.35586335772356303,
+          "significant": true
+        },
+        {
+          "variable": "loudness",
+          "label": "loudness",
+          "coef_B": 0.01780231032319205,
+          "std_err": 0.0012846721347514192,
+          "t_stat": 13.857473702141718,
+          "p_value": 1.5624325275333954e-35,
+          "ci_95_low": 0.015276224583055548,
+          "ci_95_high": 0.020328396063328553,
+          "significant": true
+        },
+        {
+          "variable": "danceability",
+          "label": "danceability",
+          "coef_B": -0.18778914112960865,
+          "std_err": 0.042274581445777074,
+          "t_stat": -4.4421289272958004,
+          "p_value": 1.17467449778639e-05,
+          "ci_95_low": -0.27091479978731753,
+          "ci_95_high": -0.10466348247189977,
+          "significant": true
+        },
+        {
+          "variable": "valence",
+          "label": "valence",
+          "coef_B": 0.1577144111570307,
+          "std_err": 0.03035020944736292,
+          "t_stat": 5.196485099404619,
+          "p_value": 3.3467658666977773e-07,
+          "ci_95_low": 0.09803596930309061,
+          "ci_95_high": 0.21739285301097078,
+          "significant": true
+        },
+        {
+          "variable": "tempo",
+          "label": "tempo",
+          "coef_B": 0.0001317988877380177,
+          "std_err": 0.00018302495442338722,
+          "t_stat": 0.7201143043758421,
+          "p_value": 0.47190441439724484,
+          "ci_95_low": -0.00022808805535934527,
+          "ci_95_high": 0.0004916858308353807,
+          "significant": false
+        },
+        {
+          "variable": "explicit_num",
+          "label": "explicit (Dummy: 1 = True)",
+          "coef_B": 0.025821581068253927,
+          "std_err": 0.021933534388358298,
+          "t_stat": 1.1772649410283504,
+          "p_value": 0.23983842141387096,
+          "ci_95_low": -0.017306923824511128,
+          "ci_95_high": 0.06895008596101898,
+          "significant": false
+        }
+      ]
+    }
+  }
+}

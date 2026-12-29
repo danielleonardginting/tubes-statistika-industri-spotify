@@ -1,0 +1,15 @@
+# Materi kuliah & dataset mentah besar (unduh dari Kaggle)
+Materi/
+spotify-tracks-dataset (3).csv
+
+# File dokumen Word sementara / draf / hasil build lokal
+~$*.docx
+*.docx
+generate_laporan_template.py
+verify_laporan_template.py
+
+# Cache Python & Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.tmp.pdf
